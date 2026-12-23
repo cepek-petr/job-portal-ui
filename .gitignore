@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Local config files (e.g. .claude/settings.local.json)
+*.local.*
