@@ -4,19 +4,19 @@ description: Fetch a GitHub issue, explore the repository, and generate an imple
 argument-hint: <issue-number>
 user-invocable: true
 disable-model-invocation: false
-allowed-tools: Read, Grep, Glob
+allowed-tools: Read, Grep, Glob, Bash(git remote get-url:*), Bash(git branch:*), Bash(gh issue view:*)
 ---
 
 ## Dynamic Context
 
 **Repository remote:**
-!git remote get-url origin
+!`git remote get-url origin`
 
 **Current branch:**
-!git branch --show-current
+!`git branch --show-current`
 
 **GitHub issue $ARGUMENTS:**
-!gh issue view $ARGUMENTS --json title,body,labels,assignees,comments,state,milestone
+!`gh issue view $ARGUMENTS --json title,body,labels,assignees,comments,state,milestone`
 
 ## Role
 
